@@ -57,14 +57,57 @@ footer{background:var(--deep);color:#e9dfc9;padding:35px 5%;text-align:center}fo
 .photo-grid figcaption span{font-size:13px;color:#f1dfbd}
 @media(max-width:720px){.photo-grid{grid-template-columns:1fr}.photo-grid figure,.photo-grid img{min-height:220px}.photo-oven img{max-height:330px}}
 
+/* KORPA I PORUDZBINA */
+[hidden]{display:none!important}
+body{padding-bottom:96px}
+.app-orderbar{position:fixed;z-index:1000;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,480px);display:flex;gap:8px;align-items:center;padding:8px;border-radius:22px;background:rgba(7,53,31,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff4dc;box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 0 1px rgba(228,180,92,.25)}
+.app-orderbar button{font:inherit;border:0;cursor:pointer}
+.app-orderbar #openCart{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#f0c36f,#e4b45c);color:#17321f;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(228,180,92,.35)}
+.app-orderbar .app-admin-open{flex:0 0 auto;width:48px;height:48px;padding:0;border-radius:16px;background:rgba(255,255,255,.08);color:#fff4dc;font-size:19px}
+.app-add{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:13px 16px;background:#07351f;color:#fff4dc;font:inherit;font-weight:700;cursor:pointer;transition:transform .12s,background .2s}
+.app-add:active{transform:scale(.97)}
+.app-add:hover{background:#0d492b}
+.app-actions .app-add{margin-top:0}
+.app-modal{position:fixed;inset:0;z-index:1100;display:none;align-items:flex-end;justify-content:center;padding:0;background:rgba(10,25,16,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.app-modal.open{display:flex;animation:appFade .2s ease}
+.app-sheet{position:relative;width:min(100%,560px);max-height:92vh;overflow:auto;background:#fffaf0;color:#183323;border-radius:28px 28px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 50px rgba(0,0,0,.3);animation:appUp .28s cubic-bezier(.2,.8,.2,1)}
+.app-sheet:before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:#d9ceb6;margin:-12px auto 14px}
+.app-sheet>div:first-child{margin-bottom:8px}
+.app-sheet h2{font:700 28px Georgia,serif;color:#07351f;margin:0}
+.app-sheet h3{font:700 18px Georgia,serif;color:#07351f;margin:22px 0 6px}
+.app-sheet p{color:#647365;line-height:1.5}
+.app-close{width:38px;height:38px;border:0;border-radius:50%;background:#efe6d2;color:#183323;font-size:16px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.app-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee5d1}
+.app-row b{font-size:16px}
+.app-row small{display:block;margin-top:2px;color:#7a8a7b}
+.app-qty{display:flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:#f3ead7}
+.app-qty b{min-width:26px;text-align:center}
+.app-qty button{width:34px;height:34px;border:0;border-radius:10px;background:#fff;color:#07351f;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.app-total{margin:18px 0 6px;padding:16px;border-radius:16px;background:#07351f;color:#f0c36f;font:700 21px Georgia,serif;text-align:center}
+.app-field{margin:14px 0}
+.app-field label{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:#47594a}
+.app-field input,.app-field textarea,.app-field select{width:100%;padding:14px;border:1.5px solid #e2d8c2;border-radius:14px;background:#fff;color:#183323;font:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.app-field input:focus,.app-field textarea:focus,.app-field select:focus{border-color:#e4b45c;box-shadow:0 0 0 4px rgba(228,180,92,.25)}
+.app-field textarea{resize:vertical}
+.app-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.app-actions button{flex:1 1 140px}
+.app-primary{border:0;border-radius:14px;padding:15px 18px;background:linear-gradient(135deg,#f0c36f,#e4b45c);color:#17321f;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(228,180,92,.4);transition:transform .12s}
+.app-primary:active{transform:scale(.97)}
+.app-secondary{border:1.5px solid #d6caae;border-radius:14px;padding:15px 18px;background:transparent;color:#183323;font:inherit;font-weight:700;cursor:pointer}
+#adminLogin .app-primary{width:100%;margin-top:6px}
+#adminPanel .app-primary{width:100%;margin-top:6px}
+.app-admin-list{font-size:14px}
+.app-admin-list .app-close{width:34px;height:34px;margin-left:6px}
+.app-tabs{display:flex;gap:8px;overflow-x:auto;margin:14px 0;padding-bottom:4px;scrollbar-width:none}
+.app-tabs::-webkit-scrollbar{display:none}
+.app-tabs button{flex:0 0 auto;padding:10px 18px;border:1.5px solid #e0d4b8;border-radius:30px;background:#fff;color:#183323;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.app-tabs button.active{background:#07351f;border-color:#07351f;color:#f0c36f}
+.app-empty{padding:34px 10px;text-align:center;color:#7a8a7b}
+.app-pill{display:inline-block;padding:6px 12px;border-radius:30px;background:#f4ead5;color:#76531e;font-size:12px;font-weight:700}
+@keyframes appUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes appFade{from{opacity:0}to{opacity:1}}
+@media(min-width:700px){.app-modal{align-items:center}.app-sheet{border-radius:28px;max-height:85vh}.app-sheet:before{display:none}}
 </style>
-
-/* MOBILNA APLIKACIJA I KORPA */
-.app-orderbar{position:fixed;z-index:1000;bottom:14px;left:50%;transform:translateX(-50%);width:min(94%,520px);display:flex;gap:10px;background:#07351f;color:#fff4dc;padding:10px;border-radius:18px;box-shadow:0 10px 35px #0005;align-items:center}
-.app-orderbar button,.app-add,.app-primary{border:0;border-radius:12px;background:#e4b45c;color:#17321f;font-weight:800;padding:12px 16px;cursor:pointer}
-.app-orderbar button{flex:1}.app-orderbar .app-admin-open{background:transparent;color:#fff4dc;border:1px solid #78917d;flex:0 0 auto;padding:10px}
-.app-add{margin-top:12px;width:100%}.app-modal{position:fixed;inset:0;z-index:1100;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:12px}.app-modal.open{display:flex}.app-sheet{background:#fffaf0;color:#183323;width:min(100%,620px);max-height:92vh;overflow:auto;border-radius:22px;padding:22px;box-shadow:0 20px 70px #0005}.app-sheet h2{font:30px Georgia,serif;color:#07351f;margin:0 0 14px}.app-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #e8dfcc;padding:12px 0}.app-row small{display:block;color:#647365}.app-qty{display:flex;align-items:center;gap:8px}.app-qty button,.app-close{border:0;border-radius:9px;padding:8px 11px;background:#e9dfca;cursor:pointer;font-weight:bold}.app-field{display:block;margin:12px 0}.app-field label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}.app-field input,.app-field textarea,.app-field select{width:100%;padding:12px;border:1px solid #d8cdb8;border-radius:10px;font:inherit;background:#fff}.app-total{font-size:20px;font-weight:bold;text-align:right;margin:18px 0}.app-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.app-actions button{flex:1}.app-secondary{border:1px solid #b8aa90;background:transparent;color:#183323;border-radius:12px;padding:12px;font-weight:bold;cursor:pointer}.app-primary{padding:13px 16px;cursor:pointer}.app-admin-list{font-size:14px}.app-admin-list button{margin-left:5px}.app-tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.app-tabs button{border:1px solid #cdbf9f;background:#fff;padding:9px 12px;border-radius:20px;white-space:nowrap;cursor:pointer}.app-tabs button.active{background:#07351f;color:#fff}.app-empty{text-align:center;color:#647365;padding:25px 5px}.app-pill{font-size:12px;color:#76531e;background:#f4ead5;border-radius:20px;padding:4px 8px}
-@media(min-width:700px){.app-modal{align-items:center}.app-sheet{max-height:85vh}}
 
 </head>
 <body>
